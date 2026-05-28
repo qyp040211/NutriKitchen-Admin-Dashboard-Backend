@@ -1,0 +1,1721 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "API Documentation",
+    "version" : "1.0"
+  },
+  "paths" : {
+    "/api/admin/v1/auth/register" : {
+      "post" : {
+        "summary" : "register",
+        "description" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "password", "username" ],
+                "type" : "object",
+                "properties" : {
+                  "username" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "password" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "nickname" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/v1/auth/login" : {
+      "post" : {
+        "summary" : "login",
+        "description" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "password", "username" ],
+                "type" : "object",
+                "properties" : {
+                  "username" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "password" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "token" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "tokenType" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "expiresIn" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "adminId" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "username" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "nickname" : {
+                          "type" : "string",
+                          "description" : ""
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users" : {
+      "get" : {
+        "summary" : "list",
+        "description" : "list",
+        "parameters" : [ {
+          "name" : "keyword",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        }, {
+          "name" : "status",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "0"
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "10"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "items" : {
+                          "type" : "array",
+                          "description" : "",
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "id" : {
+                                "type" : "integer",
+                                "description" : "",
+                                "format" : "int64"
+                              },
+                              "nickname" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "avatarUrl" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "role" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "status" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "banReason" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "followerCount" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "followingCount" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "myRecipeCount" : {
+                                "type" : "integer",
+                                "description" : "",
+                                "format" : "int64"
+                              },
+                              "myBlogCount" : {
+                                "type" : "integer",
+                                "description" : "",
+                                "format" : "int64"
+                              },
+                              "createdAt" : {
+                                "type" : "string",
+                                "description" : ""
+                              }
+                            },
+                            "description" : "org.example.webback.module.user.dto.AdminUserListItem"
+                          }
+                        },
+                        "total" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/{id}/ban" : {
+      "post" : {
+        "summary" : "ban",
+        "description" : "ban",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "reason" ],
+                "type" : "object",
+                "properties" : {
+                  "reason" : {
+                    "maxLength" : 255,
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "id" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "status" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "banReason" : {
+                          "type" : "string",
+                          "description" : ""
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/{id}/unban" : {
+      "post" : {
+        "summary" : "unban",
+        "description" : "unban",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "id" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "status" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "banReason" : {
+                          "type" : "string",
+                          "description" : ""
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reports" : {
+      "get" : {
+        "summary" : "list",
+        "description" : "list",
+        "parameters" : [ {
+          "name" : "status",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "0"
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "10"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "total" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "current" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "size" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "records" : {
+                          "type" : "array",
+                          "description" : "",
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "id" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "blogId" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "blogTitle" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "reasonType" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "description" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "status" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "createdAt" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "reporter" : {
+                                "type" : "object",
+                                "properties" : {
+                                  "id" : {
+                                    "type" : "string",
+                                    "description" : ""
+                                  },
+                                  "nickname" : {
+                                    "type" : "string",
+                                    "description" : ""
+                                  }
+                                },
+                                "description" : ""
+                              }
+                            },
+                            "description" : "org.example.webback.module.report.dto.AdminReportListItem"
+                          }
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reports/{id}" : {
+      "get" : {
+        "summary" : "detail",
+        "description" : "detail",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "id" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "blogId" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "blogTitle" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "blogStatus" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "blogStatusReason" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "reasonType" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "description" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "evidenceJson" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "status" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "handleNote" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "createdAt" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "handledAt" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "reporter" : {
+                          "type" : "object",
+                          "properties" : {
+                            "id" : {
+                              "type" : "string",
+                              "description" : ""
+                            },
+                            "nickname" : {
+                              "type" : "string",
+                              "description" : ""
+                            }
+                          },
+                          "description" : ""
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reports/{id}/handle" : {
+      "post" : {
+        "summary" : "handle",
+        "description" : "handle",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "status" ],
+                "type" : "object",
+                "properties" : {
+                  "status" : {
+                    "maximum" : 2,
+                    "minimum" : 1,
+                    "type" : "integer",
+                    "description" : ""
+                  },
+                  "note" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audits" : {
+      "get" : {
+        "summary" : "list",
+        "description" : "list",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        }, {
+          "name" : "status",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "0"
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "nullable" : false,
+            "default" : "10"
+          }
+        }, {
+          "name" : "title",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        }, {
+          "name" : "author",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "total" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "current" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "size" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "records" : {
+                          "type" : "array",
+                          "description" : "",
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "type" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "id" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "title" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "authorNickname" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "categoryName" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "blogTitle" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "status" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "statusReason" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "createdAt" : {
+                                "type" : "string",
+                                "description" : ""
+                              }
+                            },
+                            "description" : "org.example.webback.module.audit.dto.AuditListItem"
+                          }
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audits/{type}/{id}" : {
+      "get" : {
+        "summary" : "detail",
+        "description" : "detail",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "type" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "id" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "title" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "content" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "mediaJson" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "categoryId" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "categoryName" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "authorId" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "authorNickname" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "authorAvatarUrl" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "recipeId" : {
+                          "type" : "integer",
+                          "description" : "",
+                          "format" : "int64"
+                        },
+                        "recipeTitle" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "status" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "statusReason" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "createdAt" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "reports" : {
+                          "type" : "array",
+                          "description" : "",
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "id" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "reasonType" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "description" : {
+                                "type" : "string",
+                                "description" : ""
+                              },
+                              "status" : {
+                                "type" : "integer",
+                                "description" : ""
+                              },
+                              "createdAt" : {
+                                "type" : "string",
+                                "description" : ""
+                              }
+                            },
+                            "description" : "org.example.webback.module.audit.dto.AuditDetailResponse.ReportItem"
+                          }
+                        }
+                      },
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "summary" : "delete",
+        "description" : "delete",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audits/{type}/{id}/approve" : {
+      "post" : {
+        "summary" : "approve",
+        "description" : "approve",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audits/{type}/{id}/reject" : {
+      "post" : {
+        "summary" : "reject",
+        "description" : "reject",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "note" ],
+                "type" : "object",
+                "properties" : {
+                  "note" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audits/{type}/{id}/hide" : {
+      "post" : {
+        "summary" : "hide",
+        "description" : "hide",
+        "parameters" : [ {
+          "name" : "type",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "note" ],
+                "type" : "object",
+                "properties" : {
+                  "note" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : ""
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : ""
+                    },
+                    "data" : {
+                      "type" : "string",
+                      "description" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "org.example.webback.module.admin.dto.AdminLoginResponse" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "tokenType" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "expiresIn" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "adminId" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "username" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.user.dto.AdminUserListItem" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "avatarUrl" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "role" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "banReason" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "followerCount" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "followingCount" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "myRecipeCount" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "myBlogCount" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : "org.example.webback.module.user.dto.AdminUserListItem"
+      },
+      "org.example.webback.module.user.dto.AdminUserListResponse" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "description" : "",
+            "items" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "integer",
+                  "description" : "",
+                  "format" : "int64"
+                },
+                "nickname" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "avatarUrl" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "role" : {
+                  "type" : "integer",
+                  "description" : ""
+                },
+                "status" : {
+                  "type" : "integer",
+                  "description" : ""
+                },
+                "banReason" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "followerCount" : {
+                  "type" : "integer",
+                  "description" : ""
+                },
+                "followingCount" : {
+                  "type" : "integer",
+                  "description" : ""
+                },
+                "myRecipeCount" : {
+                  "type" : "integer",
+                  "description" : "",
+                  "format" : "int64"
+                },
+                "myBlogCount" : {
+                  "type" : "integer",
+                  "description" : "",
+                  "format" : "int64"
+                },
+                "createdAt" : {
+                  "type" : "string",
+                  "description" : ""
+                }
+              },
+              "description" : "org.example.webback.module.user.dto.AdminUserListItem"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.user.dto.AdminUserStatusResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "banReason" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.report.dto.AdminReportListItem.Reporter" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.report.dto.AdminReportListItem" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogId" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogTitle" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reasonType" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "description" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reporter" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "description" : ""
+              },
+              "nickname" : {
+                "type" : "string",
+                "description" : ""
+              }
+            },
+            "description" : ""
+          }
+        },
+        "description" : "org.example.webback.module.report.dto.AdminReportListItem"
+      },
+      "org.example.webback.module.report.dto.AdminReportDetailResponse.Reporter" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.report.dto.AdminReportDetailResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogId" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogTitle" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogStatus" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "blogStatusReason" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reasonType" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "description" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "evidenceJson" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "handleNote" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "handledAt" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reporter" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "description" : ""
+              },
+              "nickname" : {
+                "type" : "string",
+                "description" : ""
+              }
+            },
+            "description" : ""
+          }
+        },
+        "description" : ""
+      },
+      "org.example.webback.module.audit.dto.AuditListItem" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "title" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "authorNickname" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "categoryName" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "blogTitle" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "statusReason" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : "org.example.webback.module.audit.dto.AuditListItem"
+      },
+      "org.example.webback.module.audit.dto.AuditDetailResponse.ReportItem" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reasonType" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "description" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          }
+        },
+        "description" : "org.example.webback.module.audit.dto.AuditDetailResponse.ReportItem"
+      },
+      "org.example.webback.module.audit.dto.AuditDetailResponse" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "id" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "title" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "content" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "mediaJson" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "categoryId" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "categoryName" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "authorId" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "authorNickname" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "authorAvatarUrl" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "recipeId" : {
+            "type" : "integer",
+            "description" : "",
+            "format" : "int64"
+          },
+          "recipeTitle" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "status" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "statusReason" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "createdAt" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "reports" : {
+            "type" : "array",
+            "description" : "",
+            "items" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "reasonType" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "description" : {
+                  "type" : "string",
+                  "description" : ""
+                },
+                "status" : {
+                  "type" : "integer",
+                  "description" : ""
+                },
+                "createdAt" : {
+                  "type" : "string",
+                  "description" : ""
+                }
+              },
+              "description" : "org.example.webback.module.audit.dto.AuditDetailResponse.ReportItem"
+            }
+          }
+        },
+        "description" : ""
+      }
+    }
+  }
+}
